@@ -10,7 +10,8 @@ import { BrandIcon } from './BrandIcon'
  * Every piece of portfolio content, once. The holographic panels and the
  * readable page both render these.
  */
-export const asset = (path: string) => import.meta.env.BASE_URL + path
+/** Relative on purpose: BASE_URL becomes '/' in the pre-render build, which breaks sites in a subfolder. */
+export const asset = (path: string) => `./${path}`
 
 export function Out({ href, children, primary }: { href: string; children: ReactNode; primary?: boolean }) {
   return (
